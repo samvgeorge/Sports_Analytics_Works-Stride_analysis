@@ -774,4 +774,4 @@ async def process_video_background(job_id, video_path, output_path, vis_output_p
         active_jobs[job_id]["message"] = f"Error: {str(e)}"
 
 if __name__ == "__main__":
-    uvicorn.run("soccer_analytics_api:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("ApiReady:app", host="0.0.0.0", port=8000, reload=True)

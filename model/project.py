@@ -7,7 +7,12 @@ import os
 load_dotenv()
 
 # Roboflow API Key
-ROBOFLOW_API_KEY = os.getenv("ROBOFLOW_API_KEY", "VD3tzeYndEf8uMvnrePD")
+ROBOFLOW_API_KEY = os.getenv("ROBOFLOW_API_KEY")
+if not ROBOFLOW_API_KEY:
+    raise RuntimeError(
+        "ROBOFLOW_API_KEY is not set. "
+        "Copy .env.example to .env and provide your Roboflow API key."
+    )
 
 
 def initialize_roboflow():
